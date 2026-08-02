@@ -1,6 +1,23 @@
-# eval-sampler — v8 Master Judge Runner
+# ask-ai-daily-automation
 
-Internal evaluation tool for Ask AI / Chakra AI / Video Copilot. Runs the locked 5-axial / 18-code rubric against production samples and outputs Slack-ready aggregations for the daily digest.
+**A production LLM-evaluation pipeline: every morning, an LLM judge grades a stratified sample of yesterday's real AI-tutor conversations against a locked rubric and posts a Slack scorecard the product team reads before students notice anything.**
+
+Built solo while PM of Ask AI at PhysicsWallah (India's largest EdTech platform; 9.6M+ queries, 827K+ students). The team saw quality regressions in a daily Slack digest instead of discovering them through CSAT drops. Runs at $2-5/day on ~3K daily traces.
+
+Why it is built the way it is:
+
+- **A locked rubric, not vibes.** 5 quality axes, 18 failure codes, schema-validated judge output. A judge that can drift is a judge you cannot trend.
+- **Golden-set smoke tests** (`golden_smoke.py`) guard against silent judge regressions: expected verdicts are SME-locked, and any mismatch alerts before the day's scores are trusted.
+- **Statistics over anecdotes:** quadratic-weighted Cohen's kappa per rubric dimension, paired bootstrap confidence intervals on score deltas, and power analysis for regression detection, per the evaluation-methodology research in `docs/`.
+- **Reads, never writes.** The pipeline only reads traces and writes scores (Langfuse); nothing students see is ever touched.
+
+The sections below are the working docs: runner usage, rubric, setup, cost. Start with `RUNBOOK.md` for operations, `DESIGN.md` for architecture.
+
+---
+
+## v8 Master Judge Runner
+
+Runs the locked 5-axial / 18-code rubric against production samples and outputs Slack-ready aggregations for the daily digest.
 
 **This tool does not touch the production answer pipeline.** It only reads traces and writes scores to Langfuse. Nothing students see is affected.
 
@@ -20,7 +37,7 @@ Optional: if Langfuse keys are set, traces every judge call automatically (via t
 ## Setup
 
 ```bash
-cd "/Users/pw/PW Claude Skills/local-agents/eval-sampler"
+cd eval-sampler
 
 # Install deps
 pip install openai
@@ -149,4 +166,4 @@ Per judge call (gpt-4.1-2025-04-14, ~1.1K input tokens, ~300 output tokens):
 
 1. **Wire to real production samples.** The samples JSON should come from `astracdc.silver_conversational_query_table` joined with `central.silver_stream_logs` and `silver_prod_feedback_by_user_entity` — see `EVAL_PULSE_TABLE_PLAN.md` for the canonical schema. For the first run, you can pull yesterday's ~50 downvoted academic traces from Metabase (Q23036) and the corresponding query/answer rows.
 2. **Wire score writes to Langfuse.** When ready, extend `call_judge` to call `langfuse.create_score(trace_id=..., name="judge_overall_band", value=..., string_value=...)` for each axial + the overall band. This makes scores queryable in the Langfuse UI per `LANGFUSE_TRACING_PLAN.md` §3.2.
-3. **Wire into the Cowork daily digest.** Add a step in `/Users/pw/Documents/Claude/Scheduled/ask-ai-daily-digest/SKILL.md` that runs this script with yesterday's sample, captures the Slack block from stdout, and appends it to the digest message before posting. See `digest_block_template.md` for the patch shape.
+3. **Wire into the Cowork daily digest.** Add a step in your scheduled daily-digest agent that runs this script with yesterday's sample, captures the Slack block from stdout, and appends it to the digest message before posting. See `digest_block_template.md` for the patch shape.
