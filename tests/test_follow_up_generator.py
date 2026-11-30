@@ -94,22 +94,22 @@ class TestExpandAcronymsFirstUse(unittest.TestCase):
 class TestBreachMentionPrefix(unittest.TestCase):
     def test_academic_pings_naresh_and_deepesh(self) -> None:
         out = breach_mention_prefix("academic")
-        self.assertIn("<@U03P01CHELQ>", out)  # Naresh
-        self.assertIn("<@U091F0LPG7Q>", out)  # Deepesh
+        self.assertIn("<@U0EXAMPLE01>", out)  # DS owner 1
+        self.assertIn("<@U0EXAMPLE02>", out)  # DS owner 2
 
     def test_vcp_pings_ankita(self) -> None:
         out = breach_mention_prefix("vcp")
-        self.assertIn("<@U05D4FS3HB2>", out)  # Ankita
+        self.assertIn("<@U0EXAMPLE03>", out)  # backend owner
 
     def test_ui_bug_pings_three_frontend_owners(self) -> None:
         out = breach_mention_prefix("ui_bug")
-        self.assertIn("<@U085FBH4Q8Y>", out)  # Pankaj
-        self.assertIn("<@U03NCBHSUAZ>", out)  # Tarun
-        self.assertIn("<@U039CQ75QGY>", out)  # Vishal
+        self.assertIn("<@U0EXAMPLE04>", out)  # Android owner 1
+        self.assertIn("<@U0EXAMPLE05>", out)  # Android owner 2
+        self.assertIn("<@U0EXAMPLE06>", out)  # web owner
 
     def test_test_signal_pings_prince(self) -> None:
         out = breach_mention_prefix("test")
-        self.assertIn("<@U05G8P8CGTH>", out)  # Prince
+        self.assertIn("<@U0EXAMPLE07>", out)  # QA owner
 
     def test_empty_signal_returns_empty_string(self) -> None:
         self.assertEqual(breach_mention_prefix(None), "")
@@ -206,7 +206,7 @@ class TestGenerateFollowUpHappyPath(unittest.TestCase):
         lines = result.text_companion.split("\n")
         self.assertEqual(len(lines), 3)
         self.assertTrue(lines[0].startswith("Top risk:"))
-        self.assertIn("<@U03P01CHELQ>", lines[1])  # Naresh (academic owner)
+        self.assertIn("<@U0EXAMPLE01>", lines[1])  # DS owner 1 (academic owner)
         self.assertEqual(lines[2], "<https://example.com/deep|Deep dive>")
 
     def test_digest_llm_success_returns_four_cards(self) -> None:
@@ -384,22 +384,22 @@ class TestAxisOwnersConfigSchema(unittest.TestCase):
     def test_valid_config_loads(self) -> None:
         import tempfile
         with tempfile.TemporaryDirectory() as td:
-            path = self._write(td, {"academic": ["U03P01CHELQ"], "wildcard": []})
+            path = self._write(td, {"academic": ["U0EXAMPLE01"], "wildcard": []})
             out = self.load(path)
-        self.assertEqual(out["academic"], ["U03P01CHELQ"])
+        self.assertEqual(out["academic"], ["U0EXAMPLE01"])
         self.assertEqual(out["wildcard"], [])
 
     def test_top_level_not_dict_raises(self) -> None:
         import tempfile
         with tempfile.TemporaryDirectory() as td:
-            path = self._write(td, ["U03P01CHELQ"])
+            path = self._write(td, ["U0EXAMPLE01"])
             with self.assertRaisesRegex(ValueError, "must be a JSON object"):
                 self.load(path)
 
     def test_value_not_list_raises(self) -> None:
         import tempfile
         with tempfile.TemporaryDirectory() as td:
-            path = self._write(td, {"academic": "U03P01CHELQ"})
+            path = self._write(td, {"academic": "U0EXAMPLE01"})
             with self.assertRaisesRegex(ValueError, "must be a list"):
                 self.load(path)
 

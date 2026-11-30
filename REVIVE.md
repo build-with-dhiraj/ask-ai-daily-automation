@@ -83,7 +83,7 @@ GitHub Secrets are **write-only**: the team cannot read existing values back out
 
 | Secret(s) | Source of truth / who can re-issue | Fragility |
 |---|---|---|
-| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` | Satyam Yadav + Naresh Saini (Langfuse owners) | Low — team-owned |
+| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` | Langfuse owner(s)  | Low — team-owned |
 | `AZURE_OPENAI_API_KEY`, `_ENDPOINT`, `_DEPLOYMENT`, `_API_VERSION` | AlakhAI Azure subscription (`northcentralus0125alakhai`), DS team | Low–Med — rotate key from Azure portal if needed |
 | `METABASE_USER`, `METABASE_PASS` | **Verify this is a service account, not a personal login.** If personal, provision a service login via Anand Mishra (Eng-Data) and re-add. | **HIGH — may die with the maintainer** |
 | `SLACK_WEBHOOK_URL`, `SLACK_WEBHOOK_URL_TEST` | Incoming webhooks for `#ask-ai-evals` / `#test-channel-auto`. Originally created by the maintainer. | **HIGH — confirm Anshik holds them or recreate via Slack app config** |
@@ -121,7 +121,7 @@ Post a one-line note in `#ask-ai-evals` so the channel knows it's intentionally 
 |---|---|
 | Interim owner (cron + runner + GH secrets) | Anshik Bansal |
 | VM wire-up | Ayan (Anshik's team) |
-| Judge prompt | Deepesh Kumawat + Naresh Saini |
-| Langfuse | Satyam Yadav + Naresh Saini |
+| Judge prompt | DS owners |
+| Langfuse | Langfuse owner(s) |
 | Metabase queries | Anand Mishra (Eng-Data) |
 | Slack delivery / product signal | Shyam Prasad |

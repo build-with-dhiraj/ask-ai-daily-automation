@@ -8,17 +8,17 @@ product
 
 Internal stakeholders at PhysicsWallah who read the `#ask-ai-evals` Slack channel each morning to assess Ask AI quality and operational health. Most engagement happens on mobile, on the phone, in the first few minutes after the daily message lands. Time budget per reader ranges from 3 seconds (leadership glance) to 30 seconds (engineering deep-read).
 
-Named roster (captured via Slack MCP, 2026-05-28):
+Roster (placeholders; real Slack IDs live only in the private deployment config):
 
-| Slack tag | User ID | Email | Team | Title |
+| Slack tag | User ID | Email | Team | Role |
 |---|---|---|---|---|
-| @Naresh Saini | `U03P01CHELQ` | naresh.saini@pw.live | Data Science | Data Scientist |
-| @Deepesh kumawat | `U091F0LPG7Q` | deepesh.kumawat@pw.live | Data Science | (not set) |
-| @Ankita Agarwal | `U05D4FS3HB2` | ankita.agarwal@pw.live | Backend | Backend, Internal Tools & Automation |
-| @Pankaj Bohra | `U085FBH4Q8Y` | pankaj_consultant@pw.live | Frontend Android | (not set) |
-| @Tarun Raghav | `U03NCBHSUAZ` | tarun.1@pw.live | Frontend Android | SDE-2, Android, ITA |
-| @Vishal Mudgal | `U039CQ75QGY` | vishal.mudgal@pw.live | Frontend Web | SDE2, Frontend, Internal tools and automation |
-| @Prince Suman | `U05G8P8CGTH` | prince.suman@pw.live | QA | SDET1, QA/Automation, Internal tools and automation |
+| @ds_owner_1 | `U0EXAMPLE01` | owner@example.com | Data Science | Data Scientist |
+| @ds_owner_2 | `U0EXAMPLE02` | owner@example.com | Data Science | Data Science |
+| @backend_owner | `U0EXAMPLE03` | owner@example.com | Backend | Backend, Internal Tools & Automation |
+| @android_owner_1 | `U0EXAMPLE04` | owner@example.com | Frontend Android | Android |
+| @android_owner_2 | `U0EXAMPLE05` | owner@example.com | Frontend Android | Android |
+| @web_owner | `U0EXAMPLE06` | owner@example.com | Frontend Web | Frontend |
+| @qa_owner | `U0EXAMPLE07` | owner@example.com | QA | QA/Automation |
 
 Plus the orchestrator (Dhiraj) as the human-in-loop owner / fallback recipient for any unrouted breach.
 
@@ -34,15 +34,15 @@ When a metric crosses a breach threshold, the message prepends targeted Slack `@
 
 | Breach signal | Owners pinged |
 |---|---|
-| Academic FAIL rate | Naresh + Deepesh (DS) |
-| Experience FAIL (Intent / Presentation / Pedagogy / Tone-Feel) | Naresh + Deepesh (DS) |
-| Downvote rate spike | Naresh + Deepesh (DS) |
-| Multi-turn burst / Rephrase rate spike | Naresh + Deepesh (DS) |
-| Video Co-Pilot (VCP) API success rate | Ankita (Backend) |
-| Cost / Latency / TTFT spike | Ankita (Backend) |
-| Langfuse error rate spike | Ankita (Backend) |
-| Free-text "UI bugs" / "App bugs" spike | Pankaj + Tarun (Android) AND Vishal (Web), triage internally |
-| Test / regression failure (CI red on daily-automation workflow) | Prince (QA) |
+| Academic FAIL rate | DS owners 1 + 2 (DS) |
+| Experience FAIL (Intent / Presentation / Pedagogy / Tone-Feel) | DS owners 1 + 2 (DS) |
+| Downvote rate spike | DS owners 1 + 2 (DS) |
+| Multi-turn burst / Rephrase rate spike | DS owners 1 + 2 (DS) |
+| Video Co-Pilot (VCP) API success rate | Backend owner (Backend) |
+| Cost / Latency / TTFT spike | Backend owner (Backend) |
+| Langfuse error rate spike | Backend owner (Backend) |
+| Free-text "UI bugs" / "App bugs" spike | Android owners 1 + 2 (Android) AND web owner (Web), triage internally |
+| Test / regression failure (CI red on daily-automation workflow) | QA owner (QA) |
 | Wildcard / unrouted | Dhiraj (orchestrator) |
 
 All doubt sources (lecture OTT, Pi Lens, etc.) are available on both web and Android, so platform-specific routing keys off the free-text feedback signal, not off the rubric axis itself.
